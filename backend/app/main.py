@@ -1,6 +1,7 @@
 """FastAPI application for Dhaba Express."""
 import json
 import logging
+import os
 import re
 import time
 from collections import Counter, defaultdict
@@ -292,7 +293,8 @@ def report(
         revenue=revenue,
         best_seller=best_seller,
     )
-    with open("report.json", "w", encoding="utf-8") as f:
+    report_path = "/tmp/report.json" if os.getenv("VERCEL") else "report.json"
+    with open(report_path, "w", encoding="utf-8") as f:
         json.dump(summary.model_dump(), f, indent=2)
     return summary
 

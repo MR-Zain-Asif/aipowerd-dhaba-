@@ -15,10 +15,9 @@ import {
   Trash2,
   XCircle,
 } from "lucide-react";
+import { API_BASE } from "../api";
 import { ALL_DISHES, DISH_CATEGORIES } from "../data/dishes";
 import PaymentModal from "./PaymentModal";
-
-const API_BASE = "http://127.0.0.1:8000";
 
 const STATUS_STEPS = [
   { key: "placed", label: "Placed" },

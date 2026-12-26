@@ -13,7 +13,8 @@ from app.errors import DhabaError, UsernameTaken
 from app.schemas import CharpaiBookingOut, DishOut, OrderOut
 
 logger = logging.getLogger(__name__)
-_NOTES_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "order_notes.json")
+_DATA_DIR = "/tmp" if os.getenv("VERCEL") else os.path.dirname(os.path.dirname(__file__))
+_NOTES_FILE = os.path.join(_DATA_DIR, "order_notes.json")
 
 
 def _load_notes() -> dict[int, str]:
@@ -381,7 +382,7 @@ class SupabaseStore:
         res.raise_for_status()
 
     def _charpai_file(self) -> str:
-        return os.path.join(os.path.dirname(os.path.dirname(__file__)), "charpai_bookings.json")
+        return os.path.join(_DATA_DIR, "charpai_bookings.json")
 
     def _read_charpai_file(self) -> list[dict]:
         try:

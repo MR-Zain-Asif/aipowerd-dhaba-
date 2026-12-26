@@ -1,4 +1,6 @@
-export const API_BASE = "http://127.0.0.1:8000";
+export const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "/api");
 
 export const HERO_SPREAD_IMAGE =
   "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1400&q=85";

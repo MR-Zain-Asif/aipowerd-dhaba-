@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, EyeOff, X } from "lucide-react";
-
-const API_BASE = "http://127.0.0.1:8000";
+import { API_BASE } from "../api";
 
 export default function AuthModal({ isOpen, initialTab = "login", onClose, onLoginSuccess }) {
   const [tab, setTab] = useState(initialTab);
