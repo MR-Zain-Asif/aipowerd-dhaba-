@@ -144,13 +144,18 @@ def require_chef(user: UserOut = Depends(get_current_user)) -> UserOut:
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
-    backend_mode = (
-        "supabase"
-        if config.SUPABASE_URL and (config.SUPABASE_SECRET_KEY or config.SUPABASE_KEY)
-        else "sqlite"
-    )
-    return {"status": "ok", "database": backend_mode}
+def health() -> dict[str, object]:
+    has_url = bool(config.SUPABASE_URL)
+    has_key = bool(config.SUPABASE_SECRET_KEY or config.SUPABASE_KEY)
+    backend_mode = "supabase" if (has_url and has_key) else "sqlite"
+    missing = []
+    if not has_url:
+        missing.append("SUPABASE_URL")
+    if not has_key:
+        missing.append("SUPABASE_SECRET_KEY")
+    if not config.GROQ_API_KEY:
+        missing.append("GROQ_API_KEY")
+    return {"status": "ok", "database": backend_mode, "missing_env": missing}
 
 
 @app.post("/auth/register", response_model=UserOut, status_code=201)
