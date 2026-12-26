@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --surface-page: #FCF8F2;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #F3EAD9;
+  --surface-hero: #FAF3E8;
+  --ink-primary: #17120E;
+  --ink-muted: #4A3D33;
+  --border-subtle: rgba(23, 18, 14, 0.16);
+  --tandoor-red: #B8321F;
+  --mustard: #E3A21A;
+  --accent-gold: #9A5B00;
+  --truck-teal: #0F6B63;
+  --cream: #F4E9D5;
+  --header-scrolled: rgba(252, 248, 242, 0.96);
+  --shadow-accent: #17120E;
+}
+
+[data-theme="dark"] {
+  --surface-page: #17120E;
+  --surface-card: #1E1712;
+  --surface-elevated: #231B15;
+  --surface-hero: #17120E;
+  --ink-primary: #F4E9D5;
+  --ink-muted: rgba(244, 233, 213, 0.72);
+  --border-subtle: rgba(244, 233, 213, 0.16);
+  --tandoor-red: #B8321F;
+  --mustard: #E3A21A;
+  --accent-gold: #E3A21A;
+  --truck-teal: #0F6B63;
+  --cream: #F4E9D5;
+  --header-scrolled: #17120E;
+  --shadow-accent: #E3A21A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: "Mukta", sans-serif;
+  }
+
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: "Mukta", sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Rozha One", serif;
+  }
+}
+
+.font-display {
+  font-family: "Rozha One", serif;
+}
+
+.hero-headline {
+  font-family: "Rozha One", serif;
+  font-size: clamp(48px, 5.8vw, 104px);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Worn wood counter texture */
+.worn-wood {
+  background-color: #261A12;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 2px,
+      transparent 2px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* Chalkboard texture */
+.chalkboard {
+  background-color: #161C19;
+  background-image: radial-gradient(rgba(244, 233, 213, 0.05) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+@keyframes dhaba-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dhaba-marquee 30s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

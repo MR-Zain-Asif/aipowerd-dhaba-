@@ -1,0 +1,23 @@
+# Environment & secrets (NEVER commit)
+.env
+**/.env
+*.db
+*.log
+order_notes.json
+charpai_bookings.json
+report.json
+
+# Python virtualenvs & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+*.pyc
+
+# Node & Vite build artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
