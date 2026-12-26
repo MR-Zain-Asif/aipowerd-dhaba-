@@ -40,7 +40,7 @@ function statusHeadline(status) {
   return status;
 }
 
-export default function DhabaPortal({ user, aiQueuedItems = [], onConsumedAiItems }) {
+export default function DhabaPortal({ user, aiQueuedItems = [], onConsumedAiItems, onSessionExpired }) {
   const [menu, setMenu] = useState(ALL_DISHES);
   const [loadingMenu, setLoadingMenu] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
@@ -68,6 +68,10 @@ export default function DhabaPortal({ user, aiQueuedItems = [], onConsumedAiItem
       },
     });
     const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      onSessionExpired?.();
+      throw new Error(data.detail || "Please log in first");
+    }
     if (!res.ok) {
       throw new Error(data.detail || `Request failed (${res.status})`);
     }

@@ -120,6 +120,11 @@ export default function App() {
                     user={user}
                     aiQueuedItems={aiQueuedItems}
                     onConsumedAiItems={() => setAiQueuedItems([])}
+                    onSessionExpired={() => {
+                      localStorage.removeItem("dhaba_user");
+                      setUser(null);
+                      openAuth("login");
+                    }}
                   />
                 </main>
               ) : (
