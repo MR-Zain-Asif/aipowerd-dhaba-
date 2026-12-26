@@ -157,7 +157,7 @@ export default function AuthModal({ isOpen, initialTab = "login", onClose, onLog
         return;
       }
       if (!res.ok) {
-        setError(data.detail || "Registration nahi ho saki.");
+        setError(data.detail || `Registration nahi ho saki (${res.status}).`);
         return;
       }
       setSuccess("Account ban gaya. Ab Login karein.");

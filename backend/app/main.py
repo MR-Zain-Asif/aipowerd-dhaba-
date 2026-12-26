@@ -98,6 +98,13 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Dhaba Express API", version="0.1.0", lifespan=lifespan)
 
+
+@app.middleware("http")
+async def strip_api_prefix(request: Request, call_next):
+    if request.scope["path"].startswith("/api/"):
+        request.scope["path"] = request.scope["path"][4:]
+    return await call_next(request)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
